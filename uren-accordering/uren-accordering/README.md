@@ -152,3 +152,5 @@ route `/api/cron/weekly` aanroept en iedereen de invul-link stuurt.
   voor intern gebruik; wil je meerdere beheerders met eigen accounts, voeg dan
   echte auth toe.
 - Zet nooit je `.env` in Git (staat al in `.gitignore`).
+
+test
