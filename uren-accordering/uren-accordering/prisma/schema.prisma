@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id         String      @id @default(cuid())
+  name       String
+  email      String      @unique
+  createdAt  DateTime    @default(now())
+  timesheets Timesheet[]
+}
+
+model Timesheet {
+  id       String   @id @default(cuid())
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  employeeId String
+  weekStart  DateTime // maandag 00:00 UTC van de betreffende week
+
+  // Uren per dag
+  mon Float @default(0)
+  tue Float @default(0)
+  wed Float @default(0)
+  thu Float @default(0)
+  fri Float @default(0)
+  sat Float @default(0)
+  sun Float @default(0)
+
+  note   String @default("")
+  status String @default("open") // open | submitted | approved | rejected
+
+  // Geheime tokens: dienen als "sleutel" in de mail-links
+  fillToken    String @unique @default(cuid())
+  approveToken String @unique @default(cuid())
+
+  approverEmail String
+  decisionNote  String    @default("")
+  submittedAt   DateTime?
+  decidedAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@unique([employeeId, weekStart])
+}
